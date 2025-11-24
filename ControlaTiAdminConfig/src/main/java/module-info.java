@@ -8,8 +8,8 @@ module com.controlati.controlatiadminconfig {
 
 
     opens com.controlati.controlatiadminconfig to javafx.fxml;
+    // O pacote 'model' é o que contém Usuario e Empresa
     opens com.controlati.controlatiadminconfig.model to org.hibernate.orm.core;
-
 
 
     exports com.controlati.controlatiadminconfig;

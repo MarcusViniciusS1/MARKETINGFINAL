@@ -14,7 +14,13 @@ public class Usuario {
     private String CPF;
     private String senha;
     private String email;
+
+    // CORRIGIDO: Mapeia o campo 'role' do Java para a coluna 'perfil' no DB
+    @Column(name = "perfil")
     private String role;
+
+    @Column(name = "empresa_id")
+    private Long empresaId;
 
     @Column(name = "data_cadastro")
     private LocalDateTime dataCadastro;
@@ -26,7 +32,7 @@ public class Usuario {
     public Usuario() {
     }
 
-    // --- Getters e Setters (Manuais, pois não temos Lombok aqui) ---
+    // --- Getters e Setters ---
 
     public Long getId() {
         return id;
@@ -74,6 +80,14 @@ public class Usuario {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public Long getEmpresaId() {
+        return empresaId;
+    }
+    // CORRIGIDO: Método setEmpresaId adicionado, resolvendo o erro "cannot find symbol"
+    public void setEmpresaId(Long empresaId) {
+        this.empresaId = empresaId;
     }
 
     public LocalDateTime getDataCadastro() {

@@ -11,9 +11,8 @@ public class UsuarioDAO {
         this.entityManager = entityManager;
     }
 
+    // ALTERADO: Removemos a gestão de transação. O Controller fará isso.
     public void salvar(Usuario usuario){
-        entityManager.getTransaction().begin();
         entityManager.persist(usuario);
-        entityManager.getTransaction().commit();
     }
 }
